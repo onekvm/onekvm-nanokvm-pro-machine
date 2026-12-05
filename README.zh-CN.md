@@ -12,8 +12,9 @@ Sipeed NanoKVM Pro（AX630C）的机型文件，由 `onekvm-distro` 的 `meta-si
 | `systemd/onekvm-machine-nanokvm-pro-ethernet.service` | 启动开始时拉起 `eth0`，让千兆协商与其余启动过程重叠 |
 | `tools/generate-pro-edid.py`、`tools/edid_modes.py` | 按 CTA/DMT 时序重新生成 `edid/` |
 | `tools/pack-pro-emmc.py` | 把系统镜像打包成原厂 Pro eMMC 裸布局 |
+| `boot-splash/` | Pro Desk 的[开机 Logo 和启动进度条](boot-splash/README.md)，从 initramfs 显示到屏幕服务接管 |
 
-`make test` 检查 EDID 预设、eMMC 打包工具和采集芯片初始化。
+`make test` 检查 EDID 预设、eMMC 打包工具、采集芯片初始化和开机画面。
 
 ## EDID
 

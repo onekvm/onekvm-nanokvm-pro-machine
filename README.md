@@ -13,8 +13,9 @@ Machine files for the Sipeed NanoKVM Pro (AX630C), built by `onekvm-distro`
 | `systemd/onekvm-machine-nanokvm-pro-ethernet.service` | Brings `eth0` up as boot starts so gigabit negotiation overlaps the rest of boot |
 | `tools/generate-pro-edid.py`, `tools/edid_modes.py` | Regenerate `edid/` from CTA/DMT timings |
 | `tools/pack-pro-emmc.py` | Pack a system image into the vendor Pro eMMC raw layout |
+| `boot-splash/` | Pro Desk [boot logo and boot bar](boot-splash/README.md), from the initramfs until the screen service takes over |
 
-`make test` checks the EDID presets, the eMMC packer and capture chip initialization.
+`make test` checks the EDID presets, the eMMC packer, capture chip initialization and the boot splash.
 
 ## EDID
 
