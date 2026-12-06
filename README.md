@@ -7,20 +7,18 @@ Machine files for the Sipeed NanoKVM Pro (AX630C), built by `onekvm-distro`
 
 | Path | Content |
 | --- | --- |
-| `edid/` | 256-byte EDID presets installed on the Pro; the factory and 1080p60 presets every machine shares come from `onekvm-distro` |
-| `src/onekvm-machine-nanokvm-pro-edid` | Capture chip init hook (`20-pro-chip-info`): links the LT6911 driver's chip info to `/run/onekvm/lt6911_info` |
-| `src/onekvm-capture-chip-init`, `systemd/onekvm-capture-chip-init.service` | Runs the chip init hooks before Core starts |
+| `src/onekvm-machine-nanokvm-pro-edid` | Capture chip init hook (`20-pro-chip-info`): links the LT6911 driver's chip info to `/run/onekvm/lt6911_info`; `onekvm-system-lifecycle` runs the hooks before Core starts |
 | `systemd/onekvm-machine-nanokvm-pro-ethernet.service` | Brings `eth0` up as boot starts so gigabit negotiation overlaps the rest of boot |
-| `tools/generate-pro-edid.py`, `tools/edid_modes.py` | Regenerate `edid/` from CTA/DMT timings |
 | `tools/pack-pro-emmc.py` | Pack a system image into the vendor Pro eMMC raw layout |
+| `boot-splash/` | Pro Desk [boot logo and boot bar](boot-splash/README.md), from the initramfs until the screen service takes over |
 
-`make test` checks the EDID presets, the eMMC packer and capture chip initialization.
+`make test` checks the eMMC packer, the chip info hook and the boot splash.
 
 ## EDID
 
-The machine package also installs `factory.edid.bin` (default 1920×1080 @ 60 Hz)
-and `1080p60.edid.bin`, the same file on every machine (`onekvm-machine-files.inc`
-in `onekvm-distro`). Presets installed from `edid/` include:
+The machine package installs the presets maintained in `onekvm-distro` under
+`/usr/share/onekvm/edid/presets/`. All machines share `factory.edid.bin` and
+`1080p60.edid.bin` (1920×1080 @ 60 Hz). Other Pro presets include:
 
 - `2160p30.edid.bin` — preferred 3840×2160 @ 30 Hz
 - `1440p30.edid.bin` — 2560×1440 @ 30 Hz
@@ -37,8 +35,7 @@ The separate 1080p120 preset supports high refresh input; encoding still follows
 the configured stream frame rate (120 Hz input to 60 FPS output is verified on Pro).
 The loopout display must also support 4K30 for that mode to be advertised.
 Stopping SoC capture does not disable the capture bridge or remove its EDID
-from this negotiation. Regenerate the Pro files with
-`python3 tools/generate-pro-edid.py`; the SG200x machine repository keeps its own presets.
+from this negotiation.
 Each preset has its own PnP product ID (the factory preset keeps 0x630C), so
 Windows does not reuse an EDID it cached for another preset.
 
