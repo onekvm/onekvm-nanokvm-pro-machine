@@ -9,7 +9,6 @@ all:
 clean:
 
 test:
-	$(PYTHON) tests/edid-presets-test.py
 	$(PYTHON) -m unittest tests/pack-pro-emmc-test.py
 	sh tests/pro-chip-info-test.sh
 	sh tests/boot-progress-test.sh

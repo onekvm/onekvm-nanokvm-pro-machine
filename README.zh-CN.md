@@ -6,19 +6,18 @@ Sipeed NanoKVM Pro（AX630C）的机型文件，由 `onekvm-distro` 的 `meta-si
 
 | 路径 | 内容 |
 | --- | --- |
-| `edid/` | Pro 安装的 256 字节 EDID 预设；各机型共用的出厂预设和 1080p60 来自 `onekvm-distro` |
 | `src/onekvm-machine-nanokvm-pro-edid` | 采集芯片初始化 hook（`20-pro-chip-info`）：把 LT6911 驱动的芯片信息链接到 `/run/onekvm/lt6911_info`；由 `onekvm-system-lifecycle` 在 Core 启动前运行 |
 | `systemd/onekvm-machine-nanokvm-pro-ethernet.service` | 启动开始时拉起 `eth0`，让千兆协商与其余启动过程重叠 |
-| `tools/generate-pro-edid.py`、`tools/edid_modes.py` | 按 CTA/DMT 时序重新生成 `edid/` |
 | `tools/pack-pro-emmc.py` | 把系统镜像打包成原厂 Pro eMMC 裸布局 |
 | `boot-splash/` | Pro Desk 的[开机 Logo 和启动进度条](boot-splash/README.md)，从 initramfs 显示到屏幕服务接管 |
 
-`make test` 检查 EDID 预设、eMMC 打包工具、芯片信息 hook 和开机画面。
+`make test` 检查 eMMC 打包工具、芯片信息 hook 和开机画面。
 
 ## EDID
 
-机型包同时安装 `factory.edid.bin`（默认 1920×1080 @ 60 Hz）和 `1080p60.edid.bin`，
-所有机型是同一个文件（`onekvm-distro` 的 `onekvm-machine-files.inc`）。从 `edid/` 安装的预设包括：
+机型包将 `onekvm-distro` 维护的预设安装到 `/usr/share/onekvm/edid/presets/`。
+所有机型共用 `factory.edid.bin` 和 `1080p60.edid.bin`（1920×1080 @ 60 Hz）。
+Pro 的其他预设包括：
 
 - `2160p30.edid.bin` — 首选 3840×2160 @ 30 Hz
 - `1440p30.edid.bin` — 2560×1440 @ 30 Hz
@@ -34,8 +33,7 @@ LPCM 音频。Pro 采集最高支持 4K30，需要选择独立的 2160p30 预设
 HDMI 一分二向主机
 提供所选采集端 EDID 与环出显示器共有的模式；环出显示器也支持 4K30 时，
 主机才能选择该模式。仅停止 SoC 取帧不会关闭采集桥片，也不会将采集端
-EDID 从协商中移除。使用
-`python3 tools/generate-pro-edid.py` 可重新生成；SG200x 的预设由其机型仓库维护。
+EDID 从协商中移除。
 每个预设使用独立的 PnP 产品号（出厂预设保持 0x630C），Windows 不会沿用为其他预设
 缓存的 EDID。
 
