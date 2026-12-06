@@ -7,14 +7,13 @@ Sipeed NanoKVM Pro（AX630C）的机型文件，由 `onekvm-distro` 的 `meta-si
 | 路径 | 内容 |
 | --- | --- |
 | `edid/` | Pro 安装的 256 字节 EDID 预设；各机型共用的出厂预设和 1080p60 来自 `onekvm-distro` |
-| `src/onekvm-machine-nanokvm-pro-edid` | 采集芯片初始化 hook（`20-pro-chip-info`）：把 LT6911 驱动的芯片信息链接到 `/run/onekvm/lt6911_info` |
-| `src/onekvm-capture-chip-init`、`systemd/onekvm-capture-chip-init.service` | 在 Core 启动前按顺序运行初始化 hook |
+| `src/onekvm-machine-nanokvm-pro-edid` | 采集芯片初始化 hook（`20-pro-chip-info`）：把 LT6911 驱动的芯片信息链接到 `/run/onekvm/lt6911_info`；由 `onekvm-system-lifecycle` 在 Core 启动前运行 |
 | `systemd/onekvm-machine-nanokvm-pro-ethernet.service` | 启动开始时拉起 `eth0`，让千兆协商与其余启动过程重叠 |
 | `tools/generate-pro-edid.py`、`tools/edid_modes.py` | 按 CTA/DMT 时序重新生成 `edid/` |
 | `tools/pack-pro-emmc.py` | 把系统镜像打包成原厂 Pro eMMC 裸布局 |
 | `boot-splash/` | Pro Desk 的[开机 Logo 和启动进度条](boot-splash/README.md)，从 initramfs 显示到屏幕服务接管 |
 
-`make test` 检查 EDID 预设、eMMC 打包工具、采集芯片初始化和开机画面。
+`make test` 检查 EDID 预设、eMMC 打包工具、芯片信息 hook 和开机画面。
 
 ## EDID
 

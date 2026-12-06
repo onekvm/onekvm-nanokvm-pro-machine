@@ -11,7 +11,7 @@ clean:
 test:
 	$(PYTHON) tests/edid-presets-test.py
 	$(PYTHON) -m unittest tests/pack-pro-emmc-test.py
-	sh tests/capture-chip-init-test.sh
+	sh tests/pro-chip-info-test.sh
 	sh tests/boot-progress-test.sh
 	@work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
 	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -Wall -Wextra -Werror \
