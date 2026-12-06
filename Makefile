@@ -1,5 +1,6 @@
 PYTHON ?= python3
 CC ?= cc
+ONEKVM_BOOT_SPLASH_DIR ?= ../onekvm-system-lifecycle/boot-splash
 
 .PHONY: all clean test
 
@@ -14,4 +15,4 @@ test:
 	sh tests/boot-progress-test.sh
 	@work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
 	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -Wall -Wextra -Werror \
-	    tests/boot-splash-test.c $(LDFLAGS) -o "$$work/test" && "$$work/test"
+	    -iquote "$(ONEKVM_BOOT_SPLASH_DIR)" tests/boot-splash-test.c $(LDFLAGS) -o "$$work/test" && "$$work/test"
